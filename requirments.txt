@@ -1,0 +1,60 @@
+insightface
+opencv-python
+opencv-contrib-python
+onnxruntime
+numpy==1.26.4
+
+
+
+DataBase Info
+
+Login_Database
+
+Name
+
+ID Number
+
+Login
+
+Logout
+
+
+ALTER TABLE "Login_Database" REPLICA IDENTITY FULL;
+
+
+
+-- Table and column names are case-sensitive and must match the Python script
+create table if not exists public."Login_Database" (
+    id          bigint generated always as identity primary key,
+    "Name"      text not null,
+    "ID Number" text,
+    -- no time zone: the script sends local time without an offset
+    "Login"     timestamp not null default localtimestamp,
+    "Logout"    timestamp
+);
+
+-- Speeds up the "latest login for this name" lookup
+create index if not exists login_database_name_login_idx
+    on public."Login_Database" ("Name", "Login" desc);
+
+-- Only one open session per name
+create unique index if not exists login_database_one_open_idx
+    on public."Login_Database" ("Name")
+    where "Logout" is null;
+
+-- Access for the anon key used by the script
+grant select, insert, update on public."Login_Database" to anon;
+
+alter table public."Login_Database" enable row level security;
+
+create policy "anon can read" on public."Login_Database"
+    for select to anon using (true);
+
+create policy "anon can insert" on public."Login_Database"
+    for insert to anon with check (true);
+
+create policy "anon can update" on public."Login_Database"
+    for update to anon using (true) with check (true);
+
+
+addedid (good)
