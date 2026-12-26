@@ -90,11 +90,3 @@ sathvik0912-my-face-recognition-project/
 
 To use your phone as a camera, update the `url` in `onphone.py` to your IP webcam stream (e.g., via the IP Webcam Android app).
 
----
-
-## 🖼️ Example Output
-
-- Displays bounding boxes, face names, and confidence scores in real time.
-- Press `q` to quit the webcam window.
-
----
